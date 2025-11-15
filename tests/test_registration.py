@@ -44,3 +44,22 @@ def test_add_new_user(setup_database, connection):
 Тест аутентификации пользователя с неправильным паролем.
 Тест отображения списка пользователей.
 """
+
+def test_autif_suc(setup_database, connection):
+    assert authenticate_user('UwU', "Nya098") == True
+
+def test_autif_unsuc_name(setup_database, connection):
+    assert authenticate_user('Antik', "MGE") == False
+
+def test_autif_unsuc_password(setup_database, connection):
+    assert authenticate_user('UwU', "MGE") == False
+    
+def test_add_already_added(setup_database, connection):
+    assert add_user('UwU', "@cute", 'Nya098') == False
+
+def test_spisok_v_voenkomat(setup_database, connection, capsys):
+    display_users()
+    captured = capsys.readouterr()
+    output = captured.out
+    assert "Логин: UwU, Электронная почта: @cute" in output
+    assert "Логин: testuser, Электронная почта: testuser@example.com" in output
